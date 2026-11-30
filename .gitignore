@@ -1,0 +1,21 @@
+
+# Ambiente virtual do Python
+.venv/
+venv/
+
+# Chaves secretas
+.env
+
+# Arquivos temporarios do Python
+__pycache__/
+*.py[cod]
+
+# Testes
+.pytest_cache/
+
+# Configuracoes locais do VS Code
+.vscode/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
