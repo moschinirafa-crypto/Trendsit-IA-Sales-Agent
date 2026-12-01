@@ -1,0 +1,9 @@
+
+services:
+  sales-agent:
+    build: .
+    container_name: sales-agent
+    env_file:
+      - .env
+    stdin_open: true
+    tty: true

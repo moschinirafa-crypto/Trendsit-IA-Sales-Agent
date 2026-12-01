@@ -1,9 +1,5 @@
-
-fastapi
-uvicorn[standard]
-openai
+google-genai
 python-dotenv
 pydantic
 pytest
-httpx
-google-genaipython 
+email-validator
