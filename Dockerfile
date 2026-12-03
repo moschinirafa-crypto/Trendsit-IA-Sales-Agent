@@ -11,5 +11,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY src ./src
+COPY app.py ./app.py
 
-CMD ["python", "-m", "src.sales_agent.main"]
+EXPOSE 8080
+
+CMD ["python", "-u", "app.py"]

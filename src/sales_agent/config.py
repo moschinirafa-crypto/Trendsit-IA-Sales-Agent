@@ -4,28 +4,17 @@ import math
 
 from dotenv import load_dotenv
 
-# Carrega as variáveis do arquivo .env
+# Carrega as variáveis do arquivo .env, se existir.
 load_dotenv()
 
 
 def get_settings():
     """
-    Carrega e valida as configurações necessárias
-    para executar o Sales Agent.
+    Carrega e valida as configurações
+    necessárias para executar o Sales Agent na Devel.
     """
 
-    api_key = os.getenv("LLM_API_KEY")
-    model = os.getenv("LLM_MODEL")
-
-    if not api_key:
-        raise ValueError(
-            "A chave de acesso do Gemini não foi configurada."
-        )
-
-    if not model:
-        raise ValueError(
-            "O modelo de Inteligência Artificial não foi configurado."
-        )
+    model = os.getenv("LLM_MODEL", "openai/gpt-oss-20b")
 
     try:
         temperature = float(os.getenv("LLM_TEMPERATURE", "0.7"))
@@ -54,7 +43,6 @@ def get_settings():
         )
 
     return {
-        "api_key": api_key,
         "model": model,
         "temperature": temperature,
         "max_output_tokens": max_output_tokens
