@@ -1,7 +1,7 @@
 
 def build_sales_prompt(lead):
     """
-    Cria as instruções que serão enviadas ao Gemini.
+    Cria as instruções que serão enviadas à Devel LLM.
     """
 
     return f"""

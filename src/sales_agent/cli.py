@@ -33,7 +33,7 @@ def run_cli():
     lead = collect_lead()
     settings = get_settings()
 
-    print("\nAnalisando o perfil do cliente com o Gemini...\n")
+    print("\nAnalisando o perfil do cliente com a Devel LLM...\n")
 
     result = analyze_lead(lead, settings)
 
