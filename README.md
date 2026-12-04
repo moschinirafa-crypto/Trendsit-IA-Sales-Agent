@@ -50,6 +50,51 @@ O sistema está organizado em módulos, separando as responsabilidades de entrad
 6. O sistema valida a estrutura da resposta utilizando Pydantic.
 7. O resultado é apresentado ao usuário.
 
+### Arquitetura do sistema
+
+O diagrama abaixo apresenta a arquitetura do Sales Agent,
+suas interfaces, módulos internos, integração com a Devel LLM,
+configurações, infraestrutura Docker e testes automatizados.
+
+```mermaid
+flowchart TB
+    U(["Usuário"])
+    CLI["CLI — cli.py / main.py"]
+    WEB["Gradio — app.py"]
+    VALID["validators.py"]
+    AGENT["sales_agent.py"]
+    PROMPT["prompts.py"]
+    SCHEMA["schemas.py"]
+    ENV[".env"]
+    CFG["config.py"]
+    CLIENT["devel_client.py"]
+    LLM["Devel LLM"]
+    RESULT(["Resultado JSON"])
+
+    U --> CLI
+    U --> WEB
+    CLI --> VALID
+    WEB --> VALID
+    VALID --> AGENT
+    AGENT --> PROMPT
+    PROMPT --> CLIENT
+    ENV --> CFG
+    CFG --> CLIENT
+    CLIENT <--> LLM
+    CLIENT --> SCHEMA
+    SCHEMA --> AGENT
+    AGENT --> RESULT
+
+    DOCKER["Docker Compose + Dockerfile"]
+    CONTAINER["Container — porta 8080"]
+    DOCKER --> CONTAINER
+    CONTAINER -.-> WEB
+
+    TEST["Pytest — 13 testes com mocks"]
+    TEST -.-> AGENT
+    TEST -.-> VALID
+    ```
+    
 ### Estrutura principal
 
 ```text
