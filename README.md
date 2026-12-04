@@ -91,10 +91,10 @@ flowchart TB
     CONTAINER -.-> WEB
 
     TEST["Pytest — 13 testes com mocks"]
-    TEST -.-> AGENT
+       TEST -.-> AGENT
     TEST -.-> VALID
-    ```
-    
+```
+
 ### Estrutura principal
 
 ```text
