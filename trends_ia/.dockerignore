@@ -1,0 +1,13 @@
+@'
+.env
+.venv/
+.venv-py315/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+.vscode/
+tests/
+test_main.py
+'@ | Set-Content -Path ".\.dockerignore" -Encoding utf8
