@@ -46,12 +46,54 @@ def call_devel_llm(prompt, settings):
             max_tokens=settings["max_output_tokens"]
         )
 
-        content = response.choices[0].message.content
+       
+        if not response.choices:
+            logger.warning("DEBUG - A API retornou zero opções.")
+            raise ValueError("A IA não retornou nenhuma opção.")
+
+        choice = response.choices[0]
+        message = choice.message
+        content = message.content
+
+        logger.warning(
+            "DEBUG - Motivo de finalização: %s",
+            choice.finish_reason
+        )
+        logger.warning(
+            "DEBUG - Papel da mensagem: %s",
+            message.role
+        )
+        logger.warning(
+            "DEBUG - Conteúdo recebido: %s",
+            "presente" if content else "vazio"
+        )
+        logger.warning(
+            "DEBUG - Chamadas de ferramentas: %s",
+            len(message.tool_calls or [])
+        )
+        logger.warning(
+            "DEBUG - Recusa informada: %s",
+            bool(message.refusal)
+        )
 
         if not content or not content.strip():
             raise ValueError(
                 "O modelo institucional retornou uma resposta vazia."
             )
+
+        content = content.strip()
+
+        if content.startswith("```"):
+            content = content.replace("```json", "", 1)
+            content = content.replace("```", "").strip()
+
+        start = content.find("{")
+        end = content.rfind("}")
+
+        if start == -1 or end == -1 or end < start:
+            raise ValueError("A IA não retornou um objeto JSON.")
+
+        content = content[start:end + 1]
 
         json.loads(content)
         return content

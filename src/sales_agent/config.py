@@ -14,7 +14,7 @@ def get_settings():
     necessárias para executar o Sales Agent na Devel.
     """
 
-    model = os.getenv("LLM_MODEL", "openai/gpt-oss-20b")
+    model = os.getenv("LLM_MODEL", "qwen3.5:9b-q4_K_M")
 
     try:
         temperature = float(os.getenv("LLM_TEMPERATURE", "0.7"))

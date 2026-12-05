@@ -22,6 +22,7 @@ def process_lead(name, company, email, segment, product_interest, need):
     try:
         settings = get_settings()
         result = analyze_lead(lead, settings)
+
         return result
 
     except Exception as error:
@@ -30,21 +31,36 @@ def process_lead(name, company, email, segment, product_interest, need):
 
 with gr.Blocks(title="Sales Agent - Devel") as demo:
     gr.Markdown("# Sales Agent")
-    gr.Markdown("Assistente de análise de potenciais clientes com IA institucional.")
+    gr.Markdown(
+        "Assistente de análise de potenciais clientes com IA institucional."
+    )
 
     name = gr.Textbox(label="Nome do contato")
     company = gr.Textbox(label="Nome da empresa")
     email = gr.Textbox(label="E-mail")
     segment = gr.Textbox(label="Segmento da empresa")
-    product_interest = gr.Textbox(label="Produto ou serviço de interesse")
-    need = gr.Textbox(label="Necessidade do possível cliente", lines=4)
+    product_interest = gr.Textbox(
+        label="Produto ou serviço de interesse"
+    )
+    need = gr.Textbox(
+        label="Necessidade do possível cliente",
+        lines=4
+    )
 
     submit = gr.Button("Analisar cliente")
-    output = gr.JSON(label="Resultado da análise")
+
+    output = gr.JSON(label="Análise comercial da IA")
 
     submit.click(
         fn=process_lead,
-        inputs=[name, company, email, segment, product_interest, need],
+        inputs=[
+            name,
+            company,
+            email,
+            segment,
+            product_interest,
+            need
+        ],
         outputs=output,
     )
 

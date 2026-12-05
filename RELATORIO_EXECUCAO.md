@@ -2,29 +2,122 @@
 
 ## 1. Identificação do projeto
 
-**Projeto:** Sales Agent — Devel LLM  
-**Programa:** Trends IT IA Softex Campinas  
-**Linguagem:** Python 3.12.10  
-**Modelo de linguagem:** `openai/gpt-oss-20b`  
-**Interface:** Terminal (CLI) e Gradio  
-**Containerização:** Docker e Docker Compose  
-**Repositório:** https://github.com/moschinirafa-crypto/Trendsit-IA-Sales-Agent
+- **Projeto:** Sales Agent — Devel LLM
+- **Programa:** Trends IT IA Softex Campinas
+- **Linguagem:** Python 3.12.10
+- **Modelo:** `qwen3.5:9b-q4_K_M`
+- **Interfaces:** CLI e Gradio
+- **Infraestrutura:** Docker e Docker Compose
+- **Repositório:** https://github.com/moschinirafa-crypto/Trendsit-IA-Sales-Agent
 
-## 2. Objetivo
+## 2. Evolução por nível
 
-O objetivo do projeto é desenvolver uma aplicação em Python que utilize Inteligência Artificial para analisar informações de potenciais clientes e gerar sugestões personalizadas de abordagem comercial.
+**Básico:** desenvolvimento da aplicação em Python, recebimento dos dados de potenciais clientes pelo terminal, criação dos prompts e integração inicial com modelo de linguagem.
 
-O Sales Agent recebe os dados de um potencial cliente, valida as informações, prepara um prompt comercial e solicita ao modelo de linguagem uma análise que identifica necessidades, recomenda uma estratégia de abordagem e elabora uma sugestão de e-mail profissional.
+**Intermediário:** organização modular do código, validação dos dados e e-mails, tratamento de erros, utilização de Pydantic e configuração por variáveis de ambiente. Também foram realizados o versionamento com Git e a documentação do projeto.
 
-O projeto foi desenvolvido como atividade P0 do programa Trends IT IA Softex Campinas.
+**Avançado:** implementação da interface web com Gradio, integração com a Devel LLM, criação de testes automatizados com Pytest e execução por Docker e Docker Compose.
 
-## 3. Evolução do projeto
+## 3. Decisões principais
 
-### 3.1. Arquitetura do sistema
+### Decisão 1 — Utilização da Devel LLM
 
-O diagrama abaixo apresenta a arquitetura do Sales Agent,
-suas interfaces, módulos internos, integração com a Devel LLM,
-configurações, infraestrutura Docker e testes automatizados.
+- **Alternativa considerada:** utilização de outro provedor de modelo de linguagem.
+- **Decisão:** utilizar a infraestrutura institucional Devel LLM.
+- **Justificativa:** atender à proposta da atividade e utilizar o modelo disponibilizado pelo programa.
+
+### Decisão 2 — Organização modular
+
+- **Alternativa considerada:** concentrar todo o código em um único arquivo.
+- **Decisão:** separar configuração, validação, prompts, comunicação com a IA e lógica de negócio.
+- **Justificativa:** facilitar a manutenção, os testes e a evolução do sistema.
+
+### Decisão 3 — Interface Gradio e Docker
+
+- **Alternativa considerada:** executar somente pelo terminal e ambiente Python local.
+- **Decisão:** implementar uma interface web e disponibilizar a aplicação em container.
+- **Justificativa:** facilitar o uso e padronizar a execução.
+
+### Decisão 4 — Testes automatizados com mocks
+
+- **Alternativa considerada:** depender exclusivamente de chamadas reais à Devel LLM.
+- **Decisão:** utilizar mocks nos testes automatizados.
+- **Justificativa:** testar a lógica da aplicação e os tratamentos de erro sem depender da disponibilidade da infraestrutura institucional.
+
+## 4. Testes e resultados
+
+Foram realizados testes automatizados com Pytest, utilizando respostas simuladas (mocks).
+
+| Teste | Entrada ou situação | Resultado esperado | Resultado obtido |
+| :---- | :------------------ | :----------------- | :--------------- |
+| Análise de lead válida | Dados completos de um cliente | Retorno da análise estruturada em JSON | Aprovado |
+| Validação de e-mail | Endereço inválido | Identificação da entrada inválida | Aprovado |
+| Resposta inválida da IA | Conteúdo que não corresponde a JSON válido | Tratamento controlado do erro | Aprovado |
+| Falha de comunicação | Erro na comunicação com o serviço de IA | Tratamento da exceção | Aprovado |
+| Configurações | Variáveis e parâmetros da aplicação | Carregamento correto das configurações | Aprovado |
+
+**Resultado da execução automatizada:**
+
+- Total de testes: 13.
+- Aprovados: 13.
+- Reprovados: 0.
+- Tempo de execução: aproximadamente 5,05 segundos.
+- Ambiente: Python 3.12.10.
+
+Além dos testes automatizados, foi realizada uma validação prática no ambiente hospedado da Devel. A aplicação recebeu dados de clientes e retornou análises comerciais em JSON com os campos esperados.
+
+## 5. Falhas e limitações
+
+Durante o desenvolvimento, foi identificada uma dificuldade de comunicação com a API institucional da Devel LLM no ambiente local.
+
+- **O que aconteceu:** o ambiente local, inclusive o container Docker executado fora da infraestrutura institucional, não conseguiu resolver o endereço interno `llm-internal.softex`.
+- **Como foi identificado:** por meio de testes de conexão e análise dos logs do container.
+- **Como foi tratado:** a limitação foi documentada e a aplicação foi testada no ambiente hospedado da Devel, onde a comunicação com a API funcionou.
+- **Limitação restante:** o acesso à API institucional depende da rede e do ambiente autorizado pela instituição.
+
+Também foram observadas respostas incompletas da IA devido ao limite de tokens. O prompt foi simplificado e o limite de saída foi configurado para 3000 tokens. Em testes posteriores, foram obtidas respostas completas.
+
+## 6. Uso de IA e recursos de aprendizagem no desenvolvimento
+
+### 6.1. Uso de Inteligência Artificial
+
+**Ferramenta utilizada:** ChatGPT.
+
+O ChatGPT foi utilizado pontualmente como ferramenta de apoio para identificar e corrigir problemas encontrados durante os testes de integração com a Devel LLM.
+
+As principais tarefas foram:
+
+- Auxiliar na análise de erros relacionados à comunicação com a API institucional.
+- Investigar respostas da IA que retornavam JSON inválido ou incompleto.
+- Sugerir ajustes no prompt e no limite de tokens para melhorar a estrutura das respostas.
+
+**Resultado aproveitado:** foram realizados ajustes no prompt e na configuração do limite de saída, estabelecido em 3000 tokens.
+
+**Verificação:** as alterações foram verificadas por meio de novos testes da aplicação no ambiente hospedado da Devel, nos quais foram obtidas respostas JSON completas e estruturadas.
+
+### 6.2. Plataformas de estudo e consulta
+
+Durante o desenvolvimento do projeto, também foram utilizados recursos de aprendizagem e consulta para auxiliar nos estudos de programação, especialmente na linguagem Python.
+
+As plataformas e ferramentas utilizadas incluem:
+
+- [Coddy](https://coddy.tech/) — exercícios e aprendizado de programação.
+- [Mind Luster](https://www.mindluster.com/) — cursos e conteúdos de tecnologia.
+- [Exercism](https://exercism.org/pt-BR) — prática de programação por meio de exercícios.
+- [DevDocs](https://devdocs.io/) — consulta à documentação técnica de linguagens e ferramentas.
+- [Mais IFMG](https://mais.ifmg.edu.br/maisifmg/local/home/view.php/) — plataforma de cursos e aprendizagem.
+
+Esses recursos fazem parte do processo de aprendizagem e aperfeiçoamento contínuo, com cursos e estudos em andamento, contribuindo para o desenvolvimento das competências utilizadas no projeto.
+
+## 7. Entrega adicional — Diagrama de arquitetura
+
+Como complemento às entregas previstas na atividade, foi desenvolvido um diagrama visual da arquitetura do Sales Agent utilizando Mermaid.
+
+O diagrama apresenta a conexão entre as interfaces, os módulos Python, a Devel LLM, as configurações, o Docker e os testes automatizados, facilitando a compreensão da estrutura e do funcionamento do projeto.
+
+Essa documentação visual foi adicionada como um diferencial (*plus*) para melhorar a apresentação e a compreensão técnica da solução.
+
+### Diagrama da arquitetura
 
 ```mermaid
 flowchart TB
@@ -63,128 +156,13 @@ flowchart TB
     TEST["Pytest — 13 testes com mocks"]
     TEST -.-> AGENT
     TEST -.-> VALID
-
-### 3.1. Nível Básico
-
-Na etapa básica, foi desenvolvida a estrutura inicial da aplicação em Python.
-
-As principais entregas foram:
-
-- Implementação da aplicação em Python.
-- Recebimento de informações de potenciais clientes pelo terminal.
-- Preparação de prompts para análise comercial.
-- Integração com uma interface de modelo de linguagem.
-- Exibição dos resultados da análise.
-- Organização inicial das dependências e configurações.
-- Separação das configurações do código-fonte.
-
-### 3.2. Nível Intermediário
-
-Na etapa intermediária, o projeto foi organizado em módulos para facilitar a manutenção e a evolução da aplicação.
-
-Foram implementados:
-
-- Separação das responsabilidades em módulos Python.
-- Validação dos dados de entrada.
-- Validação do endereço de e-mail.
-- Tratamento de erros de comunicação com o serviço de IA.
-- Tratamento de respostas JSON inválidas.
-- Validação da estrutura da resposta utilizando Pydantic.
-- Configuração por variáveis de ambiente.
-- Arquivo `.env.example`.
-- Arquivo `.gitignore` para evitar o envio de configurações locais e informações sensíveis.
-- Documentação de instalação e execução.
-- Versionamento utilizando Git e GitHub.
-- Integração da branch de desenvolvimento à branch principal por meio de Pull Request.
-
-### 3.3. Nível Avançado
-
-Na etapa avançada, foram implementadas melhorias de configuração, testes e execução da aplicação.
-
-As principais entregas foram:
-
-- Configuração do modelo utilizado.
-- Configuração da temperatura de geração.
-- Configuração do limite de tokens de saída.
-- Criação de testes automatizados utilizando Pytest.
-- Simulação de respostas da IA por meio de mocks, sem necessidade de conexão real com o serviço.
-- Implementação de interface web utilizando Gradio.
-- Criação de Dockerfile e Docker Compose.
-- Construção da imagem Docker.
-- Inicialização e verificação do container.
-- Documentação das versões das principais tecnologias utilizadas.
-
-## 4. Decisões técnicas
-
-Durante o desenvolvimento, foram tomadas as seguintes decisões:
-
-### Decisão 1 — Utilização da Devel LLM
-
-**Alternativa considerada:** utilização de outro provedor de modelo de linguagem.
-
-**Decisão:** utilizar a infraestrutura Devel LLM disponibilizada no contexto do programa.
-
-**Justificativa:** atender à proposta do projeto e utilizar a infraestrutura institucional indicada para a atividade.
-
-### Decisão 2 — Organização modular
-
-**Alternativa considerada:** concentrar toda a aplicação em um único arquivo Python.
-
-**Decisão:** separar a aplicação em módulos, como configuração, validação, prompts, comunicação com o modelo e lógica de análise.
-
-**Justificativa:** facilitar a manutenção, os testes e a evolução do projeto.
-
-### Decisão 3 — Utilização de Gradio
-
-**Alternativa considerada:** manter somente a execução pelo terminal.
-
-**Decisão:** adicionar uma interface web utilizando Gradio.
-
-**Justificativa:** facilitar o preenchimento dos dados e a visualização dos resultados pelo usuário.
-
-### Decisão 4 — Utilização de Docker
-
-**Alternativa considerada:** executar a aplicação somente no ambiente Python local.
-
-**Decisão:** utilizar Docker e Docker Compose.
-
-**Justificativa:** permitir a construção de uma imagem e a execução da aplicação em um container, com ambiente mais padronizado.
-
-### Decisão 5 — Testes com mocks
-
-**Alternativa considerada:** depender exclusivamente de chamadas reais à Devel LLM para testar a aplicação.
-
-**Decisão:** utilizar mocks nos testes automatizados.
-
-**Justificativa:** permitir validar a lógica da aplicação, os tratamentos de erro e as estruturas de resposta sem depender da disponibilidade da infraestrutura institucional.
-
-## 5. Testes e resultados
-
-Os testes automatizados foram desenvolvidos utilizando Pytest.
-
-A execução final foi realizada na branch `main`, após a integração do Pull Request.
-
-**Comando utilizado:**
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest -v
 ```
 
-### 5.1. Resultado da execução
+## 8. Reflexão final
 
-| Arquivo de teste | Testes aprovados |
-|---|---:|
-| `test_config.py` | 5 |
-| `test_errors.py` | 3 |
-| `test_sales_agent.py` | 2 |
-| `test_validators.py` | 3 |
-| **Total** | **13** |
+O principal aprendizado foi compreender como estruturar uma aplicação que integra Python, modelos de linguagem, validação de dados, testes e containerização.
 
-**Resultado final:**
+A competência mais desenvolvida foi a integração e depuração de sistemas com Inteligência Artificial, especialmente na identificação de falhas e análise das respostas do modelo.
 
-- Testes aprovados: 13.
-- Testes reprovados: 0.
-- Testes com erro: 0.
-- Tempo de execução: 11,17 segundos.
-- Versão do Python: 3.12.10.
-- Versão
+Como aspecto a aprimorar, permanece o aprofundamento em integração de APIs, infraestrutura de rede, tratamento de respostas de modelos de linguagem e automação de testes.
+

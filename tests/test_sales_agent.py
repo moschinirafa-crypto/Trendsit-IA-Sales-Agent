@@ -19,7 +19,7 @@ def valid_lead():
 @pytest.fixture
 def fake_settings():
     return {
-        "model": "openai/gpt-oss-20b",
+        "model": "qwen3.5:9b-q4_K_M",
         "temperature": 0.7,
         "max_output_tokens": 1500
     }

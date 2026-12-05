@@ -28,6 +28,9 @@ INSTRUÇÕES:
 5. Não invente informações sobre o cliente ou a empresa.
 6. Não prometa resultados que não foram comprovados.
 7. Não utilize linguagem exagerada ou insistente.
+8. Seja objetivo e utilize frases curtas.
+9. Limite cada campo de texto a no máximo 2 frases.
+10. Retorne todos os campos obrigatórios, sem explicações adicionais.
 
 RETORNE SOMENTE UM JSON VÁLIDO COM ESTA ESTRUTURA:
 

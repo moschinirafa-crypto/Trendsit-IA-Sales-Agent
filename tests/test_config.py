@@ -11,7 +11,7 @@ def test_default_settings(monkeypatch):
 
     settings = get_settings()
 
-    assert settings["model"] == "openai/gpt-oss-20b"
+    assert settings["model"] == "qwen3.5:9b-q4_K_M"
     assert settings["temperature"] == 0.7
     assert settings["max_output_tokens"] == 1500
 
