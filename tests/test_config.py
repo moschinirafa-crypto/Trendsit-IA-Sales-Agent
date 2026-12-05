@@ -13,7 +13,7 @@ def test_default_settings(monkeypatch):
 
     assert settings["model"] == "qwen3.5:9b-q4_K_M"
     assert settings["temperature"] == 0.7
-    assert settings["max_output_tokens"] == 1500
+    assert settings["max_output_tokens"] == 3000
 
 
 def test_invalid_temperature(monkeypatch):

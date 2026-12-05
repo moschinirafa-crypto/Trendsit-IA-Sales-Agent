@@ -30,7 +30,7 @@ def get_settings():
 
     try:
         max_output_tokens = int(
-            os.getenv("LLM_MAX_OUTPUT_TOKENS", "1500")
+            os.getenv("LLM_MAX_OUTPUT_TOKENS", "3000")
         )
     except ValueError as error:
         raise ValueError(
