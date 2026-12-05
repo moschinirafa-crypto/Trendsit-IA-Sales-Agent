@@ -109,13 +109,11 @@ As plataformas e ferramentas utilizadas incluem:
 
 Esses recursos fazem parte do processo de aprendizagem e aperfeiçoamento contínuo, com cursos e estudos em andamento, contribuindo para o desenvolvimento das competências utilizadas no projeto.
 
-## 7. Entrega adicional — Diagrama de arquitetura
+## 7. Diagrama de arquitetura
 
-Como complemento às entregas previstas na atividade, foi desenvolvido um diagrama visual da arquitetura do Sales Agent utilizando Mermaid.
+O diagrama apresenta visualmente a arquitetura do Sales Agent, demonstrando como as interfaces, os módulos Python, a Devel LLM, as configurações, o Docker e os testes automatizados se conectam e interagem.
 
-O diagrama apresenta a conexão entre as interfaces, os módulos Python, a Devel LLM, as configurações, o Docker e os testes automatizados, facilitando a compreensão da estrutura e do funcionamento do projeto.
-
-Essa documentação visual foi adicionada como um diferencial (*plus*) para melhorar a apresentação e a compreensão técnica da solução.
+Desenvolvido utilizando Mermaid, permite compreender de forma clara a organização dos componentes, o fluxo de comunicação e o funcionamento geral do sistema.
 
 ### Diagrama da arquitetura
 

@@ -52,11 +52,9 @@ O sistema está organizado em módulos, separando as responsabilidades de entrad
 6. O sistema valida a estrutura da resposta utilizando Pydantic.
 7. O resultado é apresentado ao usuário.
 
-### 5.2. Diagrama de arquitetura — Entrega adicional (*plus*)
+### 5.2. Diagrama de arquitetura
 
-Como complemento à atividade, foi desenvolvido um diagrama visual utilizando Mermaid para facilitar a compreensão da arquitetura e da comunicação entre os componentes do projeto.
-
-O diagrama apresenta as interfaces, os módulos Python, a integração com a Devel LLM, as configurações, a infraestrutura Docker e os testes automatizados.
+O diagrama de arquitetura, desenvolvido com Mermaid, representa a estrutura do Sales Agent e o fluxo de comunicação entre seus componentes, incluindo interfaces, módulos Python, integração com a Devel LLM, configurações, infraestrutura Docker e testes automatizados.
 
 ```mermaid
 flowchart TB
