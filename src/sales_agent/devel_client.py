@@ -46,7 +46,6 @@ def call_devel_llm(prompt, settings):
             max_tokens=settings["max_output_tokens"]
         )
 
-       
         if not response.choices:
             logger.warning("DEBUG - A API retornou zero opções.")
             raise ValueError("A IA não retornou nenhuma opção.")
@@ -54,6 +53,20 @@ def call_devel_llm(prompt, settings):
         choice = response.choices[0]
         message = choice.message
         content = message.content
+
+        # Diagnóstico dos campos retornados pela Devel.
+        logger.warning(
+            "DEBUG - Campos extras da mensagem: %s",
+            list((message.model_extra or {}).keys())
+        )
+        logger.warning(
+            "DEBUG - Reasoning content: %s",
+            "presente" if getattr(message, "reasoning_content", None) else "vazio"
+        )
+        logger.warning(
+            "DEBUG - Uso de tokens: %s",
+            response.usage.model_dump() if response.usage else "indisponível"
+        )
 
         logger.warning(
             "DEBUG - Motivo de finalização: %s",
