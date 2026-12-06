@@ -391,7 +391,7 @@ Esses recursos fazem parte do processo de formação e aperfeiçoamento contínu
 
 ## 16. Vídeo de demonstração
 
-**Link do vídeo:** a adicionar após a gravação e publicação.
+**Link do vídeo:** https://youtu.be/UqmwpMz3g8I
 
 A demonstração deverá apresentar:
 
